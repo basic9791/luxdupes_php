@@ -156,6 +156,8 @@ switch ($action) {
     $dt->setTimestamp($time); 
     $oIdStr='00000'.$orderId;
     $orderCode=$dt->format('y').$dt->format('m').$dt->format('d').substr($oIdStr,-3);
+    
+    $orderDate=$dt->format('Y-m-d');
 
     
 
@@ -197,8 +199,8 @@ switch ($action) {
     $myEmail = $smtp['email'];
 
      $messageMain = "<div style='background:#f5f5f5;padding:10px; margin-bottom:25px'>
-              <div><b>Form:</b> $email</div>
-              <div><b>Date:</b> $myEmail</div>
+              <div><b>Form:</b> $myEmail</div>
+              <div><b>Date:</b> $orderDate</div>
               <div><b>To:</b> $email</div>     
               <div><b>Subject:</b> $subject</div></div>
               <div style='border:1px solid #ccc; padding:10px'>
